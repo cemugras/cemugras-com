@@ -2,6 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  siCounterstrike,
+  siLeagueoflegends,
+  siPubg,
+  siValorant,
+} from "simple-icons";
+import {
   games,
   pingQuality,
   qualityOf,
@@ -190,8 +196,9 @@ export function PingTest({
             role="radio"
             aria-checked={g.id === game.id}
             onClick={() => changeGame(g)}
-            className="flex-1 rounded-lg px-2 py-2 text-sm whitespace-nowrap sm:px-4 text-muted transition-colors hover:text-foreground aria-checked:bg-accent aria-checked:font-medium aria-checked:text-background sm:flex-none"
+            className="flex flex-1 flex-col items-center justify-center gap-1 rounded-lg px-2 py-2 text-xs whitespace-nowrap text-muted transition-colors hover:text-foreground aria-checked:bg-accent aria-checked:font-medium aria-checked:text-background sm:flex-none sm:flex-row sm:gap-2 sm:px-4 sm:text-sm"
           >
+            <GameIcon id={g.id} />
             {g.name}
           </button>
         ))}
@@ -298,6 +305,46 @@ export function PingTest({
         </p>
       </div>
     </div>
+  );
+}
+
+const gameIcons: Record<string, string> = {
+  cs2: siCounterstrike.path,
+  valorant: siValorant.path,
+  lol: siLeagueoflegends.path,
+  pubg: siPubg.path,
+};
+
+function GameIcon({ id }: { id: string }) {
+  const path = gameIcons[id];
+
+  if (!path) {
+    // Globe for the general view
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        aria-hidden="true"
+        className="size-4 shrink-0"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className="size-4 shrink-0"
+    >
+      <path d={path} />
+    </svg>
   );
 }
 
