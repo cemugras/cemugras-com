@@ -18,7 +18,7 @@ export default function MyIpPage() {
         href="/#tools"
         className="font-mono text-xs text-muted transition-colors hover:text-foreground"
       >
-        ← Tools
+        ← Back to tools
       </Link>
       <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
         What is my IP

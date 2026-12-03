@@ -19,9 +19,12 @@ export default function Home() {
             Hi, I&apos;m {site.name.split(" ")[0]}.
           </h1>
 
-          <p className="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-sm text-muted sm:text-base">
+          <p className="mt-4 flex flex-wrap gap-x-2 gap-y-1 font-mono text-[clamp(0.65rem,3vw,0.875rem)] text-muted sm:gap-x-3 sm:text-base">
             {site.roles.map((role, i) => (
-              <span key={role} className="flex items-center gap-3">
+              <span
+                key={role}
+                className="flex items-center gap-2 whitespace-nowrap sm:gap-3"
+              >
                 {i > 0 && <span className="text-line">/</span>}
                 {role}
               </span>
@@ -34,10 +37,10 @@ export default function Home() {
             along the way.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-2 sm:gap-3">
             <a
               href="#tools"
-              className="inline-flex h-10 items-center rounded-lg bg-accent px-4 text-sm font-medium text-background transition-opacity hover:opacity-90"
+              className="inline-flex h-10 items-center whitespace-nowrap rounded-lg bg-accent px-3 text-[13px] sm:px-4 sm:text-sm font-medium text-background transition-opacity hover:opacity-90"
             >
               Explore tools
             </a>
@@ -49,7 +52,7 @@ export default function Home() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-surface/60 px-4 text-sm transition-colors hover:border-muted/60"
+                  className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-surface/60 px-3 text-[13px] transition-colors sm:gap-2 sm:px-4 sm:text-sm hover:border-muted/60"
                 >
                   <Icon className="size-4" />
                   {social.label}

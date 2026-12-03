@@ -53,6 +53,6 @@ public/         Static assets
 - [ ] Earthquakes page
 - [ ] Game server ping page
 - [ ] Language support (TR/EN)
-- [ ] Cloudflare deployment
+- [x] Cloudflare deployment
 
 The previous Angular version of the site is kept on the `master` branch.
