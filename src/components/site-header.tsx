@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { PromptIcon } from "@/components/icons";
 
 const nav = [
   { href: "/#tools", label: "Tools" },
@@ -15,10 +16,11 @@ export function SiteHeader() {
           href="/"
           className="flex items-center gap-2 font-mono text-sm font-semibold tracking-tight"
         >
-          <span className="grid size-7 place-items-center rounded-md bg-accent text-[11px] font-bold text-background">
-            CU
+          <PromptIcon className="size-7 shrink-0" />
+          <span className="hidden items-center sm:flex">
+            {site.name.toLowerCase().replace(" ", "")}
+            <span aria-hidden="true" className="cursor-blink ml-0.5 h-4 w-2 bg-accent" />
           </span>
-          <span className="hidden sm:inline">{site.name.toLowerCase().replace(" ", "")}</span>
         </Link>
         <nav className="flex items-center gap-1 text-sm">
           {nav.map((item) => (

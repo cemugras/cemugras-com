@@ -54,6 +54,34 @@ export function ArrowIcon(props: IconProps) {
   );
 }
 
+/** Terminal prompt logo, same design as the favicon */
+export function PromptIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true" {...props}>
+      <rect width="32" height="32" rx="7" fill="var(--surface)" />
+      <rect
+        x="0.75"
+        y="0.75"
+        width="30.5"
+        height="30.5"
+        rx="6.25"
+        fill="none"
+        stroke="var(--accent)"
+        strokeOpacity="0.35"
+        strokeWidth="1.5"
+      />
+      <path
+        d="M8.5 10.5 14 16l-5.5 5.5M17 22h7"
+        fill="none"
+        stroke="var(--accent)"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export const socialIcons = {
   github: GithubIcon,
   linkedin: LinkedinIcon,

@@ -6,7 +6,6 @@ export default function Home() {
   return (
     <>
       <section className="relative overflow-hidden">
-        <div className="bg-grid pointer-events-none absolute inset-0" />
         <div className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[36rem] -translate-x-1/2 rounded-full bg-accent/15 blur-3xl" />
 
         <div className="relative mx-auto max-w-5xl px-4 pt-20 pb-16 sm:px-6 sm:pt-28 sm:pb-24">

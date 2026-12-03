@@ -101,16 +101,19 @@ body {
   color: var(--muted);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .map-pin {
-    animation: none;
+.cursor-blink {
+  animation: cursor-blink 1.1s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
   }
 }
 
-.bg-grid {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+@media (prefers-reduced-motion: reduce) {
+  .map-pin,
+  .cursor-blink {
+    animation: none;
+  }
 }
