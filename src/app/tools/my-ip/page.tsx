@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { getVisitorInfo } from "@/lib/visitor";
 import { LocationMap } from "@/components/location-map";
-import { CopyButton } from "@/components/copy-button";
+import { IpAddresses } from "@/components/ip-addresses";
 
 export const metadata: Metadata = {
   title: "What is my IP",
@@ -68,26 +68,7 @@ async function IpDetails() {
 
   return (
     <div className="mt-10 space-y-4">
-      {info.isLocal && (
-        <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
-          Running locally. The address above is a loopback address; your real
-          public IP appears once the site is served through Cloudflare.
-        </p>
-      )}
-
-      <section className="rounded-xl border border-line bg-surface/60 p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="min-w-0">
-            <p className="font-mono text-xs uppercase tracking-wider text-muted">
-              Your {info.version} address
-            </p>
-            <p className="mt-2 break-all font-mono text-2xl font-semibold text-accent sm:text-4xl">
-              {info.ip}
-            </p>
-          </div>
-          <CopyButton value={info.ip} />
-        </div>
-      </section>
+      <IpAddresses connectionIp={info.ip} isLocal={info.isLocal} />
 
       <div className="grid gap-4 lg:grid-cols-[1fr_1.4fr]">
         <section className="rounded-xl border border-line bg-surface/60 p-5 sm:p-6">
@@ -131,7 +112,7 @@ async function IpDetails() {
 function IpSkeleton() {
   return (
     <div className="mt-10 space-y-4" aria-busy="true">
-      <div className="h-28 animate-pulse rounded-xl border border-line bg-surface/60" />
+      <div className="h-48 animate-pulse rounded-xl border border-line bg-surface/60" />
       <div className="grid gap-4 lg:grid-cols-[1fr_1.4fr]">
         <div className="h-80 animate-pulse rounded-xl border border-line bg-surface/60" />
         <div className="h-80 animate-pulse rounded-xl border border-line bg-surface/60" />

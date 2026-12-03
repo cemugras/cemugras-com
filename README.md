@@ -28,7 +28,8 @@ Open http://localhost:3000 in the browser.
 
 The site runs on Cloudflare Workers through [OpenNext](https://opennext.js.org/cloudflare).
 Visitor details on the IP page (ISP, ASN, city, coordinates) come from Cloudflare's
-request metadata, so no third-party IP lookup API is used.
+request metadata, so no third-party IP lookup API is used. The browser checks
+`ipv4.icanhazip.com` and `ipv6.icanhazip.com` to show both IPv4 and IPv6 addresses.
 
 The IP details are also available as JSON at `/api/ip`.
 
