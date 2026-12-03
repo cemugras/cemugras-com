@@ -79,6 +79,28 @@ body {
   border-color: var(--line) !important;
 }
 
+.leaflet-container .leaflet-popup-content-wrapper,
+.leaflet-container .leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+}
+
+.leaflet-container .leaflet-popup-content-wrapper {
+  border-radius: 10px;
+}
+
+.leaflet-container .leaflet-popup-content {
+  margin: 10px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .map-pin {
     animation: none;

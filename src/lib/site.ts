@@ -44,8 +44,8 @@ export const tools: Tool[] = [
   {
     slug: "earthquakes",
     title: "Earthquakes",
-    description: "Latest earthquakes in Turkey as a live table and map.",
-    status: "soon",
+    description: "Latest earthquakes in Turkey on a live map and list.",
+    status: "live",
   },
   {
     slug: "game-ping",

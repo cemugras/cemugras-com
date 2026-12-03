@@ -33,6 +33,10 @@ request metadata, so no third-party IP lookup API is used. The browser checks
 
 The IP details are also available as JSON at `/api/ip`.
 
+The earthquakes page uses the [AFAD](https://deprem.afad.gov.tr) event service for the
+last 7 days, with Kandilli Observatory data as a fallback. Results are cached for a
+minute on the server and are also available as JSON at `/api/earthquakes`.
+
 > Next.js is pinned to 16.4.x until `@opennextjs/cloudflare` supports 16.5.
 
 ## Project Structure
@@ -50,7 +54,7 @@ public/         Static assets
 - [x] Next.js setup
 - [x] New home page
 - [x] What is My IP page & map
-- [ ] Earthquakes page
+- [x] Earthquakes page
 - [ ] Game server ping page
 - [ ] Language support (TR/EN)
 - [x] Cloudflare deployment
