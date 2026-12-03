@@ -33,9 +33,10 @@ request metadata, so no third-party IP lookup API is used. The browser checks
 
 The IP details are also available as JSON at `/api/ip`.
 
-The earthquakes page uses the [AFAD](https://deprem.afad.gov.tr) event service for the
-last 7 days, with Kandilli Observatory data as a fallback. Results are cached for a
-minute on the server and are also available as JSON at `/api/earthquakes`.
+The earthquakes page lets visitors choose between [AFAD](https://deprem.afad.gov.tr)
+(last 7 days) and [Kandilli Observatory](http://www.koeri.boun.edu.tr) (latest 500 events).
+Results are cached for a minute on the server and are also available as JSON at
+`/api/earthquakes?source=afad` or `/api/earthquakes?source=kandilli`.
 
 > Next.js is pinned to 16.4.x until `@opennextjs/cloudflare` supports 16.5.
 

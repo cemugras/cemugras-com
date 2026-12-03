@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { EarthquakeFeed } from "@/lib/earthquakes";
+import { sources, type EarthquakeFeed, type Source } from "@/lib/earthquakes";
 import { magnitudeColor, magnitudeScale } from "@/lib/magnitude";
 import { formatDate, timeAgo } from "@/lib/format";
 import { EarthquakeMap } from "@/components/earthquake-map";
@@ -20,8 +20,24 @@ const minMagnitudes = [
 
 const REFRESH_INTERVAL = 120_000;
 
+const sourceOptions = (Object.keys(sources) as Source[]).map((value) => ({
+  value,
+  label: sources[value],
+}));
+
+const sourceNames: Record<Source, string> = {
+  afad: "AFAD (Disaster and Emergency Management Authority)",
+  kandilli: "Kandilli Observatory (Boğaziçi University)",
+};
+
 export function EarthquakeExplorer({ initial }: { initial: EarthquakeFeed }) {
-  const [feed, setFeed] = useState(initial);
+  const [feeds, setFeeds] = useState<Partial<Record<Source, EarthquakeFeed>>>(
+    () => ({ [initial.source]: initial }),
+  );
+  const [source, setSource] = useState<Source>(initial.source);
+  const [pending, setPending] = useState<Source | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const feed = feeds[source] ?? initial;
   const [days, setDays] = useState<number>(1);
   const [minMagnitude, setMinMagnitude] = useState<number>(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -36,24 +52,67 @@ export function EarthquakeExplorer({ initial }: { initial: EarthquakeFeed }) {
     return () => clearInterval(id);
   }, []);
 
-  useEffect(() => {
-    const id = setInterval(async () => {
-      try {
-        const res = await fetch("/api/earthquakes", { cache: "no-store" });
-        if (res.ok) setFeed(await res.json());
-      } catch {
-        // Keep showing the last data
-      }
-    }, REFRESH_INTERVAL);
-    return () => clearInterval(id);
+  const load = useCallback(async (target: Source) => {
+    const res = await fetch(`/api/earthquakes?source=${target}`, {
+      cache: "no-store",
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = (await res.json()) as EarthquakeFeed;
+    setFeeds((prev) => ({ ...prev, [target]: data }));
   }, []);
 
-  const events = useMemo(() => {
-    const since = Date.parse(feed.updatedAt) - days * 86_400_000;
-    return feed.events.filter(
-      (e) => e.magnitude >= minMagnitude && Date.parse(e.date) >= since,
-    );
-  }, [feed, days, minMagnitude]);
+  const changeSource = async (target: Source) => {
+    if (target === source || pending) return;
+    setError(null);
+    setSelectedId(null);
+
+    const url = new URL(window.location.href);
+    if (target === "afad") url.searchParams.delete("source");
+    else url.searchParams.set("source", target);
+    const show = () => {
+      setSource(target);
+      window.history.replaceState(null, "", url);
+    };
+
+    const cached = feeds[target];
+    if (cached && Date.now() - Date.parse(cached.updatedAt) < REFRESH_INTERVAL) {
+      show();
+      return;
+    }
+
+    setPending(target);
+    try {
+      await load(target);
+      show();
+    } catch {
+      setError(`${sources[target]} data is not available right now.`);
+    } finally {
+      setPending(null);
+    }
+  };
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      // Keep showing the last data if a refresh fails
+      load(source).catch(() => {});
+    }, REFRESH_INTERVAL);
+    return () => clearInterval(id);
+  }, [load, source]);
+
+  const since = Date.parse(feed.updatedAt) - days * 86_400_000;
+
+  const events = useMemo(
+    () =>
+      feed.events.filter(
+        (e) => e.magnitude >= minMagnitude && Date.parse(e.date) >= since,
+      ),
+    [feed, since, minMagnitude],
+  );
+
+  // Kandilli only shares its latest 500 events, which may not cover the period
+  const oldest = feed.events.at(-1);
+  const partialFrom =
+    oldest && Date.parse(oldest.date) - since > 3_600_000 ? oldest.date : null;
 
   const largest = useMemo(
     () =>
@@ -90,6 +149,12 @@ export function EarthquakeExplorer({ initial }: { initial: EarthquakeFeed }) {
     <div className="mt-10 space-y-4">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <Segmented
+          label="Source"
+          options={sourceOptions}
+          value={pending ?? source}
+          onChange={changeSource}
+        />
+        <Segmented
           label="Period"
           options={periods}
           value={days}
@@ -103,7 +168,19 @@ export function EarthquakeExplorer({ initial }: { initial: EarthquakeFeed }) {
         />
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
+      {(error || partialFrom) && (
+        <p
+          role="status"
+          className="rounded-lg border border-line bg-surface/60 px-4 py-2.5 text-sm text-muted"
+        >
+          {error ??
+            `Kandilli shares only its latest 500 earthquakes, so this list starts from ${formatDate(partialFrom!)}.`}
+        </p>
+      )}
+
+      <div
+        className={`grid grid-cols-3 gap-3 transition-opacity ${pending ? "opacity-60" : ""}`}
+      >
         <Stat label="Earthquakes" value={events.length.toString()} />
         <Stat
           label="Largest"
@@ -120,7 +197,10 @@ export function EarthquakeExplorer({ initial }: { initial: EarthquakeFeed }) {
         />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+      <div
+        className={`grid gap-4 transition-opacity lg:grid-cols-[1.5fr_1fr] ${pending ? "opacity-60" : ""}`}
+        aria-busy={pending !== null}
+      >
         <section
           ref={mapRef}
           className="relative h-[26rem] overflow-hidden rounded-xl border border-line bg-surface/60 sm:h-[34rem]">
@@ -181,21 +261,22 @@ export function EarthquakeExplorer({ initial }: { initial: EarthquakeFeed }) {
       </div>
 
       <p className="text-xs leading-5 text-muted">
-        Data from {feed.source === "AFAD" ? "AFAD (Disaster and Emergency Management Authority)" : "Kandilli Observatory"},
-        refreshed every few minutes. Last update {formatDate(feed.updatedAt)}.
+        Data from {sourceNames[feed.source]}, refreshed every few minutes.
+        Magnitudes can differ slightly between sources. Last update{" "}
+        {formatDate(feed.updatedAt)}.
       </p>
     </div>
   );
 }
 
-type SegmentedProps<T extends number> = {
+type SegmentedProps<T extends string | number> = {
   label: string;
   options: readonly { value: T; label: string }[];
-  value: number;
+  value: string | number;
   onChange: (value: T) => void;
 };
 
-function Segmented<T extends number>({
+function Segmented<T extends string | number>({
   label,
   options,
   value,

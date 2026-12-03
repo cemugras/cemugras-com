@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { getEarthquakes } from "@/lib/earthquakes";
+import { getEarthquakes, isSource, type Source } from "@/lib/earthquakes";
 import { EarthquakeExplorer } from "@/components/earthquake-explorer";
 
 export const metadata: Metadata = {
   title: "Earthquakes",
   description:
-    "Latest earthquakes in Turkey and nearby on a live map and list, with data from AFAD.",
+    "Latest earthquakes in Turkey and nearby on a live map and list, with data from AFAD and Kandilli Observatory.",
 };
 
-export default function EarthquakesPage() {
+export default function EarthquakesPage({
+  searchParams,
+}: PageProps<"/tools/earthquakes">) {
   return (
     <div className="mx-auto max-w-6xl px-4 pt-10 pb-20 sm:px-6 sm:pt-14">
       <Link
@@ -28,14 +30,21 @@ export default function EarthquakesPage() {
       </p>
 
       <Suspense fallback={<Skeleton />}>
-        <Feed />
+        <Feed searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-async function Feed() {
-  const feed = await getEarthquakes();
+async function Feed({
+  searchParams,
+}: Pick<PageProps<"/tools/earthquakes">, "searchParams">) {
+  const { source } = await searchParams;
+  const requested: Source = isSource(source) ? source : "afad";
+  const fallback: Source = requested === "afad" ? "kandilli" : "afad";
+
+  const feed =
+    (await getEarthquakes(requested)) ?? (await getEarthquakes(fallback));
 
   if (!feed) {
     return (
