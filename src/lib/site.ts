@@ -39,7 +39,7 @@ export const tools: Tool[] = [
     slug: "my-ip",
     title: "What is my IP",
     description: "Your public IP address, ISP and approximate location on a map.",
-    status: "soon",
+    status: "live",
   },
   {
     slug: "earthquakes",

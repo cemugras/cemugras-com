@@ -35,6 +35,56 @@ body {
   background: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
+.map-pin {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 3px solid var(--background);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent);
+  animation: map-pin-pulse 2s infinite;
+}
+
+@keyframes map-pin-pulse {
+  70% {
+    box-shadow: 0 0 0 16px color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+}
+
+.leaflet-container {
+  background: var(--surface);
+  font-family: inherit;
+}
+
+.map-tiles-dark {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.85) saturate(0.4);
+}
+
+.leaflet-control-attribution {
+  background: color-mix(in srgb, var(--background) 75%, transparent) !important;
+  color: var(--muted) !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--foreground) !important;
+}
+
+.leaflet-bar a {
+  background: var(--surface) !important;
+  color: var(--foreground) !important;
+  border-color: var(--line) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-pin {
+    animation: none;
+  }
+}
+
 .bg-grid {
   background-image:
     linear-gradient(to right, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),

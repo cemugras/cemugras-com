@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site, socials, tools } from "@/lib/site";
 import { ArrowIcon, socialIcons } from "@/components/icons";
 
@@ -68,7 +69,18 @@ export default function Home() {
               className="group relative flex flex-col rounded-xl border border-line bg-surface/60 p-5 transition-colors hover:border-muted/50"
             >
               <div className="flex items-start justify-between gap-4">
-                <h3 className="font-medium">{tool.title}</h3>
+                <h3 className="font-medium">
+                  {tool.status === "live" ? (
+                    <Link
+                      href={`/tools/${tool.slug}`}
+                      className="after:absolute after:inset-0 after:rounded-xl"
+                    >
+                      {tool.title}
+                    </Link>
+                  ) : (
+                    tool.title
+                  )}
+                </h3>
                 {tool.status === "soon" ? (
                   <span className="shrink-0 rounded-full border border-line px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted">
                     Soon

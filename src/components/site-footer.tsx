@@ -1,15 +1,8 @@
-import { cacheLife } from "next/cache";
 import { site, socials } from "@/lib/site";
 import { socialIcons } from "@/components/icons";
 
-async function getCurrentYear() {
-  "use cache";
-  cacheLife("max");
-  return new Date().getFullYear();
-}
-
-export async function SiteFooter() {
-  const year = await getCurrentYear();
+export function SiteFooter() {
+  const year = new Date().getFullYear();
 
   return (
     <footer className="border-t border-line/60">

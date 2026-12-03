@@ -21,6 +21,18 @@ Open http://localhost:3000 in the browser.
 | `npm run build` | Build for production             |
 | `npm run start` | Run the production build locally |
 | `npm run lint`  | Run ESLint                       |
+| `npm run preview` | Build and run the site locally on the Cloudflare Workers runtime |
+| `npm run deploy`  | Build and deploy to Cloudflare Workers |
+
+## Deployment
+
+The site runs on Cloudflare Workers through [OpenNext](https://opennext.js.org/cloudflare).
+Visitor details on the IP page (ISP, ASN, city, coordinates) come from Cloudflare's
+request metadata, so no third-party IP lookup API is used.
+
+The IP details are also available as JSON at `/api/ip`.
+
+> Next.js is pinned to 16.4.x until `@opennextjs/cloudflare` supports 16.5.
 
 ## Project Structure
 
@@ -36,7 +48,7 @@ public/         Static assets
 
 - [x] Next.js setup
 - [x] New home page
-- [ ] What is My IP page & map
+- [x] What is My IP page & map
 - [ ] Earthquakes page
 - [ ] Game server ping page
 - [ ] Language support (TR/EN)
