@@ -2,12 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  games,
   pingQuality,
-  pingRegions,
-  pingUrl,
   qualityOf,
-  regionGroups,
-  type PingRegion,
+  type Game,
+  type PingTarget,
 } from "@/lib/ping-regions";
 
 type Result =
@@ -17,11 +16,13 @@ type Result =
   | { state: "failed" };
 
 const SAMPLES = 5;
-const CONCURRENCY = 4;
+const CONCURRENCY = 3;
 const TIMEOUT = 4000;
 
 async function measure(url: string) {
   const start = performance.now();
+  // CORS mode keeps the connection reused between requests, so only one
+  // round trip is measured. Opaque no-cors requests give inflated results.
   const res = await fetch(url, {
     cache: "no-store",
     signal: AbortSignal.timeout(TIMEOUT),
@@ -45,13 +46,21 @@ function jitterOf(values: number[]) {
   return total / (values.length - 1);
 }
 
-const idleResults = () =>
-  Object.fromEntries(
-    pingRegions.map((r) => [r.id, { state: "idle" } as Result]),
-  );
+function pingOf(result: Result | undefined) {
+  return result?.state === "done" ? result.ping : null;
+}
 
-export function PingTest({ from }: { from: string | null }) {
-  const [results, setResults] = useState<Record<string, Result>>(idleResults);
+export function PingTest({
+  from,
+  initialGame,
+}: {
+  from: string | null;
+  initialGame: string;
+}) {
+  const [game, setGame] = useState<Game>(
+    () => games.find((g) => g.id === initialGame) ?? games[0],
+  );
+  const [results, setResults] = useState<Record<string, Result>>({});
   const [running, setRunning] = useState(false);
   const [sortBy, setSortBy] = useState<"region" | "ping">("region");
   const runId = useRef(0);
@@ -61,44 +70,63 @@ export function PingTest({ from }: { from: string | null }) {
     runId.current += 1;
   }, []);
 
-  const run = useCallback(async () => {
+  const run = useCallback(async (targets: PingTarget[]) => {
     const id = ++runId.current;
     setRunning(true);
-    setResults(idleResults());
+    setResults({});
 
-    const update = (regionId: string, result: Result) => {
+    const update = (targetId: string, result: Result) => {
       if (runId.current === id) {
-        setResults((prev) => ({ ...prev, [regionId]: result }));
+        setResults((prev) => ({ ...prev, [targetId]: result }));
       }
     };
 
-    const testRegion = async (region: PingRegion) => {
-      const url = pingUrl(region.id);
+    const testTarget = async (target: PingTarget) => {
+      update(target.id, { state: "testing", samples: [] });
+
+      // The first request includes DNS and TLS setup, so it is not counted.
+      // A second quick request picks the fastest endpoint in the city.
+      const candidates = await Promise.all(
+        target.urls.map(async (candidate) => {
+          try {
+            await measure(candidate);
+            return { url: candidate, time: await measure(candidate) };
+          } catch {
+            return null;
+          }
+        }),
+      );
+      const url =
+        candidates
+          .filter((c) => c !== null)
+          .sort((a, b) => a.time - b.time)[0]?.url ?? null;
+      if (!url) {
+        update(target.id, { state: "failed" });
+        return;
+      }
+
       try {
-        update(region.id, { state: "testing", samples: [] });
-        // The first request includes DNS and TLS setup, so it is not counted
-        await measure(url);
         const samples: number[] = [];
         for (let i = 0; i < SAMPLES; i++) {
           if (runId.current !== id) return;
           samples.push(await measure(url));
-          update(region.id, { state: "testing", samples: [...samples] });
+          update(target.id, { state: "testing", samples: [...samples] });
         }
-        update(region.id, {
+        update(target.id, {
           state: "done",
           ping: Math.round(median(samples)),
           jitter: Math.round(jitterOf(samples)),
         });
       } catch {
-        update(region.id, { state: "failed" });
+        update(target.id, { state: "failed" });
       }
     };
 
-    const queue = [...pingRegions];
+    const queue = [...targets];
     await Promise.all(
       Array.from({ length: CONCURRENCY }, async () => {
         while (queue.length > 0 && runId.current === id) {
-          await testRegion(queue.shift()!);
+          await testTarget(queue.shift()!);
         }
       }),
     );
@@ -108,37 +136,71 @@ export function PingTest({ from }: { from: string | null }) {
 
   useEffect(() => {
     // Start the first test automatically once the page has loaded
-    const timer = setTimeout(run, 300);
+    const timer = setTimeout(() => run(game.targets), 300);
     return () => {
       clearTimeout(timer);
       cancel();
     };
-  }, [run, cancel]);
+  }, [run, cancel, game]);
 
-  const done = pingRegions.filter((r) => results[r.id].state === "done");
-  const best = done.reduce<PingRegion | null>((min, r) => {
-    const ping = (results[r.id] as { ping: number }).ping;
-    return !min || ping < (results[min.id] as { ping: number }).ping ? r : min;
-  }, null);
-  const bestPing = best ? (results[best.id] as { ping: number }).ping : null;
+  const changeGame = (next: Game) => {
+    if (next.id === game.id) return;
+    const url = new URL(window.location.href);
+    if (next.id === "general") url.searchParams.delete("game");
+    else url.searchParams.set("game", next.id);
+    window.history.replaceState(null, "", url);
+    setGame(next);
+  };
+
+  const groups = useMemo(
+    () => [...new Set(game.targets.map((t) => t.group))],
+    [game],
+  );
+
+  const done = game.targets.filter((t) => pingOf(results[t.id]) !== null);
+  const best = done.reduce<PingTarget | null>(
+    (min, t) =>
+      !min || pingOf(results[t.id])! < pingOf(results[min.id])! ? t : min,
+    null,
+  );
+  const bestPing = best ? pingOf(results[best.id]) : null;
 
   const sorted = useMemo(() => {
-    const value = (r: PingRegion) => {
-      const result = results[r.id];
-      if (result.state === "done") return result.ping;
-      if (result.state === "testing" && result.samples.length)
+    const value = (t: PingTarget) => {
+      const result = results[t.id];
+      if (result?.state === "done") return result.ping;
+      if (result?.state === "testing" && result.samples.length)
         return median(result.samples);
-      return result.state === "failed" ? Infinity : 1e9;
+      return result?.state === "failed" ? Infinity : 1e9;
     };
-    return [...pingRegions].sort((a, b) => value(a) - value(b));
-  }, [results]);
+    return [...game.targets].sort((a, b) => value(a) - value(b));
+  }, [results, game]);
 
   return (
     <div className="mt-10 space-y-4">
+      <div
+        role="radiogroup"
+        aria-label="Game"
+        className="flex gap-1 rounded-xl border border-line bg-surface/60 p-1 sm:inline-flex"
+      >
+        {games.map((g) => (
+          <button
+            key={g.id}
+            type="button"
+            role="radio"
+            aria-checked={g.id === game.id}
+            onClick={() => changeGame(g)}
+            className="flex-1 rounded-lg px-2 py-2 text-sm whitespace-nowrap sm:px-4 text-muted transition-colors hover:text-foreground aria-checked:bg-accent aria-checked:font-medium aria-checked:text-background sm:flex-none"
+          >
+            {g.name}
+          </button>
+        ))}
+      </div>
+
       <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
         <div className="rounded-xl border border-line bg-surface/60 p-5">
           <p className="font-mono text-xs uppercase tracking-wider text-muted">
-            Best region
+            {game.id === "general" ? "Best region" : `Best ${game.name} server`}
           </p>
           {best && bestPing !== null ? (
             <p className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -149,7 +211,8 @@ export function PingTest({ from }: { from: string | null }) {
                 {bestPing} ms
               </span>
               <span className="text-muted">
-                {best.city} · {best.id}
+                {best.name}
+                {best.detail && <> · {best.detail}</>}
               </span>
             </p>
           ) : (
@@ -157,8 +220,8 @@ export function PingTest({ from }: { from: string | null }) {
           )}
           <p className="mt-2 text-xs text-muted">
             {running
-              ? `Testing ${done.length} / ${pingRegions.length} regions…`
-              : `${done.length} regions tested`}
+              ? `Testing ${done.length} / ${game.targets.length} servers…`
+              : `${done.length} servers tested`}
             {from && <> · from {from}</>}
           </p>
         </div>
@@ -166,9 +229,9 @@ export function PingTest({ from }: { from: string | null }) {
         <div className="flex items-center gap-3 sm:flex-col sm:items-stretch sm:justify-center">
           <button
             type="button"
-            onClick={run}
+            onClick={() => run(game.targets)}
             disabled={running}
-            className="inline-flex h-10 flex-1 items-center justify-center rounded-lg bg-accent px-5 text-sm font-medium text-background transition-opacity hover:opacity-90 disabled:opacity-50 sm:flex-none"
+            className="inline-flex h-10 flex-1 items-center justify-center rounded-lg border border-line bg-surface/60 px-5 text-sm font-medium transition-colors hover:border-muted/60 disabled:opacity-50 sm:flex-none"
           >
             {running ? "Testing…" : "Run again"}
           </button>
@@ -195,17 +258,17 @@ export function PingTest({ from }: { from: string | null }) {
 
       {sortBy === "region" ? (
         <div className="gap-4 lg:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
-          {regionGroups.map((group) => (
-            <RegionList
+          {groups.map((group) => (
+            <TargetList
               key={group}
               title={group}
-              regions={pingRegions.filter((r) => r.group === group)}
+              targets={game.targets.filter((t) => t.group === group)}
               results={results}
             />
           ))}
         </div>
       ) : (
-        <RegionList title="Fastest first" regions={sorted} results={results} />
+        <TargetList title="Fastest first" targets={sorted} results={results} />
       )}
 
       <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted">
@@ -225,24 +288,26 @@ export function PingTest({ from }: { from: string | null }) {
         ))}
       </div>
 
-      <p className="text-xs leading-5 text-muted">
-        Ping is measured from your browser to Amazon Web Services data centers,
-        where many online games run their servers. Each region gets one warm up
-        request and {SAMPLES} measured requests, and the median is shown. Browser
-        measurements include a little HTTP overhead, so in-game ping is usually
-        a few milliseconds lower.
-      </p>
+      <div className="space-y-2 text-xs leading-5 text-muted">
+        <p>{game.note}</p>
+        <p>
+          Browsers can&apos;t ping game servers directly, so latency is measured
+          with small HTTPS requests. Each server gets one warm up request and{" "}
+          {SAMPLES} measured requests, and the median is shown. In-game ping is
+          usually a few milliseconds lower.
+        </p>
+      </div>
     </div>
   );
 }
 
-function RegionList({
+function TargetList({
   title,
-  regions,
+  targets,
   results,
 }: {
   title: string;
-  regions: PingRegion[];
+  targets: PingTarget[];
   results: Record<string, Result>;
 }) {
   return (
@@ -251,15 +316,19 @@ function RegionList({
         {title}
       </h2>
       <ul className="divide-y divide-line/70">
-        {regions.map((region) => (
-          <RegionRow key={region.id} region={region} result={results[region.id]} />
+        {targets.map((target) => (
+          <TargetRow
+            key={target.id}
+            target={target}
+            result={results[target.id] ?? { state: "idle" }}
+          />
         ))}
       </ul>
     </section>
   );
 }
 
-function RegionRow({ region, result }: { region: PingRegion; result: Result }) {
+function TargetRow({ target, result }: { target: PingTarget; result: Result }) {
   const live =
     result.state === "done"
       ? result.ping
@@ -274,10 +343,12 @@ function RegionRow({ region, result }: { region: PingRegion; result: Result }) {
     <li className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 px-4 py-3">
       <div className="min-w-0">
         <p className="truncate text-sm">
-          {region.city}{" "}
-          <span className="font-mono text-xs text-muted">{region.country}</span>
+          {target.name}{" "}
+          <span className="font-mono text-xs text-muted">{target.country}</span>
         </p>
-        <p className="font-mono text-xs text-muted">{region.id}</p>
+        {target.detail && (
+          <p className="font-mono text-xs text-muted">{target.detail}</p>
+        )}
       </div>
       <div className="text-right font-mono text-sm">
         {result.state === "failed" ? (

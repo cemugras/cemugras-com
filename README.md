@@ -23,6 +23,7 @@ Open http://localhost:3000 in the browser.
 | `npm run lint`  | Run ESLint                       |
 | `npm run preview` | Build and run the site locally on the Cloudflare Workers runtime |
 | `npm run deploy`  | Build and deploy to Cloudflare Workers |
+| `npm run update:ping-hosts` | Refresh the Speedtest servers used by the ping page |
 
 ## Deployment
 
@@ -38,9 +39,12 @@ The earthquakes page lets visitors choose between [AFAD](https://deprem.afad.gov
 Results are cached for a minute on the server and are also available as JSON at
 `/api/earthquakes?source=afad` or `/api/earthquakes?source=kandilli`.
 
-The game server ping page measures latency from the browser to AWS regions through
-their public `dynamodb.<region>.amazonaws.com/ping` endpoints. Each region gets a warm
-up request first, then the median of five requests is shown.
+The game server ping page measures latency from the browser with small HTTPS requests,
+since browsers can't ping game servers directly. The general view and PUBG use AWS
+regions through their public `dynamodb.<region>.amazonaws.com/ping` endpoints. CS2,
+Valorant and League of Legends server cities are measured through Speedtest servers in
+the same city, listed in `src/lib/ping-hosts.json`. Run `npm run update:ping-hosts` to
+refresh that list.
 
 > Next.js is pinned to 16.4.x until `@opennextjs/cloudflare` supports 16.5.
 

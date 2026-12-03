@@ -1,0 +1,180 @@
+{
+  "amsterdam-nl": [
+    "nkf-ams.speedtest.royalehosting.net.prod.hosts.ooklaserver.net:8080",
+    "speedtest-ams.retn.net.prod.hosts.ooklaserver.net:8080",
+    "speedtest1.nextpertise.nl.prod.hosts.ooklaserver.net:8080",
+    "speedtest.asimonetworks.com.prod.hosts.ooklaserver.net:8080"
+  ],
+  "frankfurt-de": [
+    "speedtest.fra1.hivelocity.net.prod.hosts.ooklaserver.net:8080",
+    "speedtest.58243.as.prod.hosts.ooklaserver.net:8080",
+    "speedtest.meerfarbig.net.prod.hosts.ooklaserver.net:8080",
+    "speedtest.eu-fr.kamatera.com.prod.hosts.ooklaserver.net:8080"
+  ],
+  "london-gb": [
+    "speedtest-lon.veloxserv.net:8080",
+    "speedtest02a.web.zen.net.uk.prod.hosts.ooklaserver.net:8080",
+    "speedtestlon.orbital.net.prod.hosts.ooklaserver.net:8080",
+    "speedtest-1.london.network.as212655.net:8080"
+  ],
+  "paris-fr": [
+    "st1.scaleway.com.prod.hosts.ooklaserver.net:8080",
+    "srv1297896.hstgr.cloud.prod.hosts.ooklaserver.net:8080",
+    "speedtest-prs.vts.bf.prod.hosts.ooklaserver.net:8080",
+    "speedtest-ookla-par.as62000.net.prod.hosts.ooklaserver.net:8080"
+  ],
+  "madrid-es": [
+    "speedtest2.avatel.es.prod.hosts.ooklaserver.net:8080",
+    "speed.netassist.es.prod.hosts.ooklaserver.net:8080",
+    "speedtest.ohz.es.prod.hosts.ooklaserver.net:8080",
+    "speedtest.excom.net.prod.hosts.ooklaserver.net:8080"
+  ],
+  "stockholm-se": [
+    "speedtest-sto.retn.net.prod.hosts.ooklaserver.net:8080",
+    "se-speedt02.hy.nis.telia.net.prod.hosts.ooklaserver.net:8080",
+    "se.altushost.com.prod.hosts.ooklaserver.net:8080",
+    "speedtest-sth.netatonce.net.prod.hosts.ooklaserver.net:8080"
+  ],
+  "warsaw-pl": [
+    "pl-lg.h2.nexus:8080",
+    "speedtest-waw.retn.net.prod.hosts.ooklaserver.net:8080",
+    "speed.datahouse.net.prod.hosts.ooklaserver.net:8080",
+    "speedtest.jmdi.pl:8080"
+  ],
+  "vienna-at": [
+    "speedtest-sa.magenta.at.prod.hosts.ooklaserver.net:8080",
+    "speedtest.drei.at.prod.hosts.ooklaserver.net:8080",
+    "ookla.evolushost.com.prod.hosts.ooklaserver.net:8080",
+    "speedtest-vix.cosys.cc.prod.hosts.ooklaserver.net:8080"
+  ],
+  "istanbul-tr": [
+    "speedtest.turk.net:8080",
+    "ookla.premierdc.com.tr.prod.hosts.ooklaserver.net:8080",
+    "speedtest.kapteyan.com.tr:8080",
+    "speedtest1.atlantisnet.com.tr.prod.hosts.ooklaserver.net:8080"
+  ],
+  "johannesburg-za": [
+    "zatjnb01-ookla1.syrex.co.za.prod.hosts.ooklaserver.net:8080",
+    "jhbspeed.rain.co.za:8080",
+    "tengig.cisp.co.za.prod.hosts.ooklaserver.net:8080",
+    "ookla.comsol.network.prod.hosts.ooklaserver.net:8080"
+  ],
+  "ashburn-us": [
+    "asbn-speedtest.northstate.net.prod.hosts.ooklaserver.net:8080",
+    "speedtest-server-ash.starry.com.prod.hosts.ooklaserver.net:8080",
+    "speedtest.iad01.wdc.pilotfiber.com.prod.hosts.ooklaserver.net:8080",
+    "speedash.phoenixnap.com.prod.hosts.ooklaserver.net:8080"
+  ],
+  "atlanta-us": [
+    "ookla.a56.as6453.net.prod.hosts.ooklaserver.net:8080",
+    "speedtest.us-at.kamatera.com.prod.hosts.ooklaserver.net:8080",
+    "ooklaserver.atln.ga.ogital.net.prod.hosts.ooklaserver.net:8080",
+    "cwf-speedtest-se.clearwave.com.prod.hosts.ooklaserver.net:8080"
+  ],
+  "chicago-us": [
+    "ookla.ct8.as6453.net.prod.hosts.ooklaserver.net:8080",
+    "chicago.speedtest.brightspeed.com:8080",
+    "speedtest1.chi.nxlink.com.prod.hosts.ooklaserver.net:8080",
+    "speedtest.us-ch.kamatera.com.prod.hosts.ooklaserver.net:8080"
+  ],
+  "dallas-us": [
+    "speedtest.dal.hivelocity.net.prod.hosts.ooklaserver.net:8080",
+    "txda.speedtest.pavlovmedia.net.prod.hosts.ooklaserver.net:8080",
+    "speedtest.spectrumvoip.com.prod.hosts.ooklaserver.net:8080",
+    "txdllsspeedtest01.mybluepeak.net.prod.hosts.ooklaserver.net:8080"
+  ],
+  "seattle-us": [
+    "seattle.speedtest.centurylink.net:8080",
+    "speedtest-wa.waveip.org.prod.hosts.ooklaserver.net:8080",
+    "seawa00-speedtest.etstelco.com.prod.hosts.ooklaserver.net:8080",
+    "speedtest-seattle.ripplefiber.com.prod.hosts.ooklaserver.net:8080"
+  ],
+  "los-angeles-us": [
+    "speedtest-server-lax.starry.com.prod.hosts.ooklaserver.net:8080",
+    "ookla.la.ca.sharktech.net.prod.hosts.ooklaserver.net:8080",
+    "los-angeles-speedtest.reliablesite.net.prod.hosts.ooklaserver.net:8080",
+    "speedtest-la.getonward.com.prod.hosts.ooklaserver.net:8080"
+  ],
+  "san-jose-us": [
+    "qoeookla-scla-01.sys.comcast.net.prod.hosts.ooklaserver.net:8080",
+    "test.nextlevel.net.prod.hosts.ooklaserver.net:8080",
+    "speedtest.us-sc.kamatera.com.prod.hosts.ooklaserver.net:8080",
+    "ookla.sv1.as6453.net.prod.hosts.ooklaserver.net:8080"
+  ],
+  "portland-us": [
+    "stosat-bvrt-01.sys.comcast.net.prod.hosts.ooklaserver.net:8080",
+    "portland.speedtest.centurylink.net:8080",
+    "ptldor-speedtest-ookla-01.st.charter.com:8080",
+    "backbone.pdx.fiberfi.net.prod.hosts.ooklaserver.net:8080"
+  ],
+  "miami-us": [
+    "speedtest03.bluestreamfiber.net.prod.hosts.ooklaserver.net:8080",
+    "mia-speedtest.northstate.net.prod.hosts.ooklaserver.net:8080",
+    "qoeookla-mimi-01.sys.comcast.net.prod.hosts.ooklaserver.net:8080",
+    "speedtestmiami.telecablecr.com.prod.hosts.ooklaserver.net:8080"
+  ],
+  "mexico-city-mx": [
+    "mivelocidadmex.axtel.com.mx:8080",
+    "speedtest-cdmx.vinoc.mx.prod.hosts.ooklaserver.net:8080",
+    "mivelocidadmex.alestra.com.mx:8080"
+  ],
+  "santiago-cl": [
+    "speedtest-h5-10g.movistarplay.cl.prod.hosts.ooklaserver.net:8080",
+    "speedtest.fibrapro.cl:8080",
+    "speedtest1.miinternet.cl:8080",
+    "speedtest.insacom.cl.prod.hosts.ooklaserver.net:8080"
+  ],
+  "lima-pe": [
+    "speedtestlima.bantel.com.pe.prod.hosts.ooklaserver.net:8080",
+    "ookla-sis02.movistar.pe.prod.hosts.ooklaserver.net:8080",
+    "speedtest.lim.pe.pit.net.prod.hosts.ooklaserver.net:8080",
+    "medidor.speed.pe.prod.hosts.ooklaserver.net:8080"
+  ],
+  "buenos-aires-ar": [
+    "medidor-de-velocidad.movistar.com.ar.prod.hosts.ooklaserver.net:8080",
+    "speedtest.ufinet.com.ar.prod.hosts.ooklaserver.net:8080",
+    "certificaciones.metrotel.com.ar:8080"
+  ],
+  "sao-paulo-br": [
+    "teste.ariastelecom.com.br:8080",
+    "spd5.claro.com.br:8080",
+    "speedtest.ericktelecom.com.br.prod.hosts.ooklaserver.net:8080",
+    "velocidade1.irantec.com.br.prod.hosts.ooklaserver.net:8080"
+  ],
+  "mumbai-in": [
+    "speedtest.logonbroadband.in.prod.hosts.ooklaserver.net:8080",
+    "speedtestmh.airtelbroadband.in.prod.hosts.ooklaserver.net:8080",
+    "speedtest.microscan.co.in:8080",
+    "speedtest.bigventuresmedia.com.prod.hosts.ooklaserver.net:8080"
+  ],
+  "chennai-in": [
+    "chennai.dvpl.in.prod.hosts.ooklaserver.net:8080",
+    "chennaispeedtest.spectra.co.prod.hosts.ooklaserver.net:8080",
+    "speedtestchn.actcorp.in.prod.hosts.ooklaserver.net:8080",
+    "speedtest.krishiinet.com:8080"
+  ],
+  "singapore-sg": [
+    "speedtest2.pacificinternet.com.prod.hosts.ooklaserver.net:8080",
+    "speedtest.singnet.com.sg.prod.hosts.ooklaserver.net:8080",
+    "sg.cloudhost.asia:8080",
+    "sg-bgp-speedtest.nearoute.io.prod.hosts.ooklaserver.net:8080"
+  ],
+  "hong-kong-hk": [
+    "csl.hkspeedtest.com.prod.hosts.ooklaserver.net:8080",
+    "ookla.hk2.as6453.net.prod.hosts.ooklaserver.net:8080",
+    "hkspeedtest.netvigator.com.prod.hosts.ooklaserver.net:8080",
+    "1010.hkspeedtest.com.prod.hosts.ooklaserver.net:8080"
+  ],
+  "tokyo-jp": [
+    "tyo.speedtest.contabo.net:8080",
+    "ookla.mbspeed.net:8080",
+    "speed.open.ad.jp.prod.hosts.ooklaserver.net:8080",
+    "ty-bgp-speedtest.nearoute.io.prod.hosts.ooklaserver.net:8080"
+  ],
+  "sydney-au": [
+    "syd1.speedtest.telstra.net:8080",
+    "spd03-syd.au.superloop.com.prod.hosts.ooklaserver.net:8080",
+    "speedtest.syd01.launtel.net.au.prod.hosts.ooklaserver.net:8080",
+    "syd.speedtest.contabo.net:8080"
+  ]
+}
