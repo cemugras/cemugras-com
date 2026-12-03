@@ -50,7 +50,7 @@ export const tools: Tool[] = [
   {
     slug: "game-ping",
     title: "Game Server Ping",
-    description: "Measure your latency to popular game server regions.",
-    status: "soon",
+    description: "Test your ping to game server regions around the world.",
+    status: "live",
   },
 ];

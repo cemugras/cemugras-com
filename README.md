@@ -38,6 +38,10 @@ The earthquakes page lets visitors choose between [AFAD](https://deprem.afad.gov
 Results are cached for a minute on the server and are also available as JSON at
 `/api/earthquakes?source=afad` or `/api/earthquakes?source=kandilli`.
 
+The game server ping page measures latency from the browser to AWS regions through
+their public `dynamodb.<region>.amazonaws.com/ping` endpoints. Each region gets a warm
+up request first, then the median of five requests is shown.
+
 > Next.js is pinned to 16.4.x until `@opennextjs/cloudflare` supports 16.5.
 
 ## Project Structure
@@ -56,7 +60,7 @@ public/         Static assets
 - [x] New home page
 - [x] What is My IP page & map
 - [x] Earthquakes page
-- [ ] Game server ping page
+- [x] Game server ping page
 - [ ] Language support (TR/EN)
 - [x] Cloudflare deployment
 
