@@ -37,7 +37,8 @@
     "wrangler": "^4.171.1"
   },
   "allowScripts": {
-    "workerd@1.20261203.1": true
+    "workerd@1.20261203.1": true,
+    "esbuild@0.28.2": true
   },
   "overrides": {
     "terser": "^5.51.4"
