@@ -11,6 +11,7 @@ Live: https://cemugras.com
 | What is my IP | `/tools/my-ip` | Public IPv4 and IPv6 addresses, provider and approximate location on a map |
 | Earthquakes | `/tools/earthquakes` | Latest earthquakes in Turkey and nearby on a map and list, from AFAD or Kandilli |
 | Game Server Ping | `/tools/game-ping` | Latency to game server regions, or to CS2, Valorant, LoL and PUBG servers |
+| Where Am I? | `/tools/where-am-i` | Guess the location of a random street, solo or in a room with up to 6 players |
 
 ### What is my IP
 
@@ -33,6 +34,26 @@ requests. The general view and PUBG use AWS regions through their public
 `dynamodb.<region>.amazonaws.com/ping` endpoints. CS2, Valorant and League of Legends
 server cities are measured through Speedtest servers in the same city, listed in
 `src/lib/ping-hosts.json`. Run `npm run update:ping-hosts` to refresh that list.
+
+### Where Am I?
+
+A location guessing game. Street imagery comes from [Mapillary](https://www.mapillary.com),
+shown with [MapillaryJS](https://github.com/mapillary/mapillary-js). Each round picks a
+random town from `src/lib/where-am-i/maps.ts`, moves a little away from it and looks for
+a nearby 360° panorama. Guesses score up to 5,000 points, dropping exponentially with
+distance (the scale depends on the map).
+
+Rooms are peer-to-peer. The host's browser runs the game (`HostEngine` in
+`src/lib/where-am-i/game.ts`): it picks the locations, collects the guesses, scores them
+and sends the state to everyone. Other players open the invite link
+(`/tools/where-am-i?room=<code>`) and connect to the host directly over WebRTC.
+[PeerJS](https://peerjs.com) and its free public broker are only used to introduce the
+browsers to each other, and the site stores nothing. When the host leaves, the room closes.
+
+The game needs a Mapillary client token, which is public by design. Create one at
+https://www.mapillary.com/dashboard/developers and set it as `NEXT_PUBLIC_MAPILLARY_TOKEN`:
+in `.env.local` for development, and as a build variable in Cloudflare Workers Builds,
+since the value is built into the page.
 
 ## Development
 
@@ -77,6 +98,7 @@ scripts/        Maintenance scripts
 - Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 - Game icons from [Simple Icons](https://simpleicons.org)
 - Earthquake data from AFAD and Kandilli Observatory
+- Street imagery from [Mapillary](https://www.mapillary.com) contributors
 
 The previous Angular version of the site is available in the git history, before the
 `Migrated project from Angular to Next.js` commit.

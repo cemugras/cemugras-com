@@ -17,7 +17,9 @@
   "dependencies": {
     "@opennextjs/cloudflare": "^1.20.19",
     "leaflet": "^1.9.4",
+    "mapillary-js": "^4.1.2",
     "next": "16.4.6",
+    "peerjs": "^1.5.5",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "simple-icons": "16.37.0"

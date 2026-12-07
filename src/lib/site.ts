@@ -53,4 +53,10 @@ export const tools: Tool[] = [
     description: "Test your ping to CS2, Valorant, LoL and PUBG servers.",
     status: "live",
   },
+  {
+    slug: "where-am-i",
+    title: "Where Am I?",
+    description: "Guess where a random street is, solo or with up to 5 friends.",
+    status: "live",
+  },
 ];
